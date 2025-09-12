@@ -1,5 +1,7 @@
 package com.example.simplediceroller;
 
+import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.Animation;
@@ -34,34 +36,27 @@ public class MainActivity extends AppCompatActivity {
 
                 TextView diceResult = findViewById(R.id.diceResult);
                 ImageView img1 = findViewById(R.id.diceImage1);
-//                ImageView img2 = findViewById(R.id.diceImage2);
+                ImageView img2 = findViewById(R.id.diceImage2);
 
                 // Calculate sum of dice
                 int sum = rollResult1 + rollResult2;
 
-//                // Change background color based on odd/even
-//                View rootLayout = findViewById(R.id.rootLayout);
-//                if (sum % 2 == 0) {
-//                    rootLayout.setBackgroundColor(
-//                            getResources().getColor(android.R.color.holo_blue_light)
-//                    );
-//                } else {
-//                    rootLayout.setBackgroundColor(
-//                            getResources().getColor(android.R.color.holo_red_light)
-//                    );
-//                }
-
                 // Update result text
-                diceResult.setText("Result: " + rollResult1 + " + " + rollResult2 + " = " + sum);
+                diceResult.setText("Result: " + rollResult1 + " + " + rollResult2 + " = " + sum + " ");
 
                 // roll animation
                 Animation rollAnim = AnimationUtils.loadAnimation(MainActivity.this, R.anim.roll_animation);
                 img1.startAnimation(rollAnim);
-//                img2.startAnimation(rollAnim);
+                img2.startAnimation(rollAnim);
 
                 // Update dice image
                 setDiceImage(img1, rollResult1);
-//                setDiceImage(img2, rollResult2);
+                setDiceImage(img2, rollResult2);
+
+                // Semi-transparent blue and red overlays
+                img1.setColorFilter(Color.parseColor("#8033B5E5"), PorterDuff.Mode.SRC_ATOP); // 50% blue
+                img2.setColorFilter(Color.parseColor("#80FF4444"), PorterDuff.Mode.SRC_ATOP); // 50% red
+
             }
         });
     }
