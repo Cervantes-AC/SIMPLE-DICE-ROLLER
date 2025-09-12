@@ -18,19 +18,36 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="32dp"/>
+        android:layout_marginTop="32dp" />
 
-    <!-- Dice Image -->
-    <ImageView
-        android:id="@+id/diceImage"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:src="@drawable/dice_1"
-        android:contentDescription="Dice Image"
+    <!-- Dice Container -->
+    <LinearLayout
+        android:id="@+id/diceContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
         app:layout_constraintTop_toBottomOf="@id/appTitle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="40dp"/>
+        android:layout_marginTop="40dp">
+
+<!--        <ImageView-->
+<!--            android:id="@+id/diceImage1"-->
+<!--            android:layout_width="150dp"-->
+<!--            android:layout_height="150dp"-->
+<!--            android:src="@drawable/dice_1"-->
+<!--            android:contentDescription="First Dice"-->
+<!--            android:layout_margin="8dp" />-->
+
+        <ImageView
+            android:id="@+id/diceImage2"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:src="@drawable/dice_1"
+            android:contentDescription="Second Dice"
+            android:layout_margin="8dp" />
+    </LinearLayout>
 
     <!-- Result Text -->
     <TextView
@@ -41,10 +58,10 @@
         android:textSize="20sp"
         android:textStyle="italic"
         android:textColor="#555555"
-        app:layout_constraintTop_toBottomOf="@id/diceImage"
+        app:layout_constraintTop_toBottomOf="@id/diceContainer"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="24dp"/>
+        android:layout_marginTop="24dp" />
 
     <!-- Roll Button -->
     <Button
@@ -63,6 +80,6 @@
         app:layout_constraintTop_toBottomOf="@id/diceResult"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="32dp"/>
+        android:layout_marginTop="32dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
