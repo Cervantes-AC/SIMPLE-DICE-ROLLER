@@ -29,27 +29,40 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Random rand = new Random();
-                // add value to the image
                 int rollResult1 = rand.nextInt(6) + 1;
                 int rollResult2 = rand.nextInt(6) + 1;
 
                 TextView diceResult = findViewById(R.id.diceResult);
-//                ImageView img1 = findViewById(R.id.diceImage1);
-                ImageView img2 = findViewById(R.id.diceImage2);
+                ImageView img1 = findViewById(R.id.diceImage1);
+//                ImageView img2 = findViewById(R.id.diceImage2);
 
-                // Start roll animations
+                // Calculate sum of dice
+                int sum = rollResult1 + rollResult2;
+
+//                // Change background color based on odd/even
+//                View rootLayout = findViewById(R.id.rootLayout);
+//                if (sum % 2 == 0) {
+//                    rootLayout.setBackgroundColor(
+//                            getResources().getColor(android.R.color.holo_blue_light)
+//                    );
+//                } else {
+//                    rootLayout.setBackgroundColor(
+//                            getResources().getColor(android.R.color.holo_red_light)
+//                    );
+//                }
+
+                // Update result text
+                diceResult.setText("Result: " + rollResult1 + " + " + rollResult2 + " = " + sum);
+
+                // roll animation
                 Animation rollAnim = AnimationUtils.loadAnimation(MainActivity.this, R.anim.roll_animation);
-//                img1.startAnimation(rollAnim);
+                img1.startAnimation(rollAnim);
 //                img2.startAnimation(rollAnim);
 
-                // Show results after animation
-//                img1.postDelayed(() -> {
-//                    diceResult.setText("Result: " + rollResult1 + " + " + rollResult2 + " = " + (rollResult1 + rollResult2));
-
-//                    setDiceImage(img1, rollResult1);
-                    setDiceImage(img2, rollResult2);
-//                }, 500); // match animation duration
-        }
+                // Update dice image
+                setDiceImage(img1, rollResult1);
+//                setDiceImage(img2, rollResult2);
+            }
         });
     }
 
